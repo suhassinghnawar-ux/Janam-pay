@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'BankSim',
+  title: 'Janam Pay',
   description: 'A demo app for educational purposes. Do NOT enter real bank details.',
 };
 

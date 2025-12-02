@@ -71,7 +71,7 @@ export function BankAccountForm() {
                 <Landmark className="h-6 w-6 text-primary" />
             </div>
             <CardTitle className="text-2xl font-headline text-foreground">
-            BankSim
+            Janam Pay
             </CardTitle>
         </div>
         <CardDescription className="text-muted-foreground">
