@@ -152,7 +152,7 @@ export function BankAccountForm() {
                   <CheckCircle className="h-4 w-4" />
                   <AlertTitle>Success!</AlertTitle>
                   <AlertDescription>
-                    Account Details Valid – Demo Account Activated
+                    Account Details Valid – Account Activated
                   </AlertDescription>
                 </Alert>
               )}
@@ -169,7 +169,7 @@ export function BankAccountForm() {
             </div>
 
             <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-              Activate Demo Account
+              Activate Account
             </Button>
           </form>
         </Form>
