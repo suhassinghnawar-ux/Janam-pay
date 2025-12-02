@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { AlertTriangle, CheckCircle, Landmark, User, Hash, Banknote } from "lucide-react";
+import { AlertTriangle, CheckCircle, Landmark, User, Hash, Banknote, DollarSign } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -32,6 +32,10 @@ const formSchema = z.object({
   branchName: z.string().min(2, {
     message: "Branch name must be at least 2 characters.",
   }),
+  securityDeposit: z.preprocess(
+    (a) => parseFloat(z.string().parse(a)),
+    z.number().positive({ message: "Amount must be positive." })
+  ),
 });
 
 export function BankAccountForm() {
@@ -44,6 +48,7 @@ export function BankAccountForm() {
       accountNumber: "",
       ifscCode: "",
       branchName: "",
+      securityDeposit: 0,
     },
   });
 
@@ -145,6 +150,22 @@ export function BankAccountForm() {
                 </FormItem>
               )}
             />
+            <FormField
+              control={form.control}
+              name="securityDeposit"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Security Deposit Amount</FormLabel>
+                  <div className="relative">
+                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                     <FormControl>
+                        <Input type="number" placeholder="e.g. 500" {...field} className="pl-10" />
+                     </FormControl>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             
             <div className="h-16">
               {submissionStatus === 'success' && (
@@ -152,7 +173,7 @@ export function BankAccountForm() {
                   <CheckCircle className="h-4 w-4" />
                   <AlertTitle>Success!</AlertTitle>
                   <AlertDescription>
-                    Account Details Valid – Account Activated
+                    Account Activated
                   </AlertDescription>
                 </Alert>
               )}
