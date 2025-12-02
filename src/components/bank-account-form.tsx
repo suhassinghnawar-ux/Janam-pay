@@ -79,14 +79,6 @@ export function BankAccountForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Alert variant="destructive" className="mb-6">
-          <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Warning</AlertTitle>
-          <AlertDescription>
-            This is a demo app. <strong>Do NOT enter real bank details.</strong>
-          </AlertDescription>
-        </Alert>
-
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="space-y-6">
             <FormField
