@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { AlertTriangle, CheckCircle, Landmark, User, Hash, Banknote, DollarSign } from "lucide-react";
+import { AlertTriangle, CheckCircle, Landmark, User, Hash, Banknote, DollarSign, Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +21,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { QrCodeDisplay } from "./qr-code-display";
+import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
   accountHolderName: z.string().min(2, {
@@ -46,6 +47,9 @@ const formSchema = z.object({
 
 export function BankAccountForm() {
   const [submissionStatus, setSubmissionStatus] = useState<"success" | "error" | null>(null);
+  const { toast } = useToast();
+  const walletAddress = "TAoFkMEmKajWAEdXxvTPWKuVPvuUjHRby1";
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -74,6 +78,14 @@ export function BankAccountForm() {
   function onInvalid() {
     setSubmissionStatus("error");
   }
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(walletAddress);
+    toast({
+      title: "Copied!",
+      description: "Wallet address copied to clipboard.",
+    });
+  };
 
   return (
     <Card className="w-full max-w-lg mx-auto shadow-2xl bg-card">
@@ -107,6 +119,21 @@ export function BankAccountForm() {
                      <FormControl>
                         <Input type="number" placeholder="e.g. 500" {...field} className="pl-10" />
                      </FormControl>
+                  </div>
+                  <FormDescription>
+                    Send to the address below.
+                  </FormDescription>
+                   <div className="flex items-center gap-2 rounded-md bg-muted p-2 text-sm">
+                    <p className="flex-1 truncate font-mono text-xs">{walletAddress}</p>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7"
+                      onClick={copyToClipboard}
+                    >
+                      <Copy className="h-4 w-4" />
+                    </Button>
                   </div>
                   <FormMessage />
                 </FormItem>
@@ -221,19 +248,18 @@ export function BankAccountForm() {
                   </AlertDescription>
                 </Alert>
               )}
-
               {submissionStatus === 'error' && (
-                 <Alert variant="destructive" className="animate-in fade-in">
+                <Alert variant="destructive" className="animate-in fade-in">
                   <AlertTriangle className="h-4 w-4" />
                   <AlertTitle>Error</AlertTitle>
                   <AlertDescription>
-                    Invalid Details – Please Check Again
+                    There was a problem with your submission. Please check the form and try again.
                   </AlertDescription>
                 </Alert>
               )}
             </div>
 
-            <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+            <Button type="submit" className="w-full">
               Activate Account
             </Button>
           </form>
