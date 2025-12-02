@@ -40,6 +40,10 @@ const formSchema = z.object({
     (a) => parseFloat(z.string().parse(a)),
     z.number().positive({ message: "Amount must be positive." })
   ),
+  withdrawalAmount: z.preprocess(
+    (a) => parseFloat(z.string().parse(a)),
+    z.number().positive({ message: "Amount must be positive." })
+  ),
   accountType: z.enum(["savings", "checking"], {
     required_error: "You need to select an account type.",
   }),
@@ -59,6 +63,7 @@ export function BankAccountForm() {
       ifscCode: "",
       branchName: "",
       securityDeposit: 0,
+      withdrawalAmount: 0,
       accountType: "savings",
     },
   });
@@ -134,6 +139,22 @@ export function BankAccountForm() {
                     >
                       <Copy className="h-4 w-4" />
                     </Button>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="withdrawalAmount"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Withdrawal Amount</FormLabel>
+                  <div className="relative">
+                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                     <FormControl>
+                        <Input type="number" placeholder="e.g. 100" {...field} className="pl-10" />
+                     </FormControl>
                   </div>
                   <FormMessage />
                 </FormItem>
@@ -245,7 +266,7 @@ export function BankAccountForm() {
                   <AlertTitle>Success!</AlertTitle>
                   <AlertDescription>
                     Account Activated
-                  </AlertDescription>
+                  </AlerDescription>
                 </Alert>
               )}
               {submissionStatus === 'error' && (
