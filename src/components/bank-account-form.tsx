@@ -94,6 +94,22 @@ export function BankAccountForm() {
           <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="space-y-6">
             <FormField
               control={form.control}
+              name="securityDeposit"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Security Deposit Amount</FormLabel>
+                  <div className="relative">
+                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                     <FormControl>
+                        <Input type="number" placeholder="e.g. 500" {...field} className="pl-10" />
+                     </FormControl>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
               name="accountHolderName"
               render={({ field }) => (
                 <FormItem>
@@ -150,22 +166,6 @@ export function BankAccountForm() {
                      <Landmark className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                      <FormControl>
                         <Input placeholder="e.g. Main Street Branch" {...field} className="pl-10" />
-                     </FormControl>
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="securityDeposit"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Security Deposit Amount</FormLabel>
-                  <div className="relative">
-                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                     <FormControl>
-                        <Input type="number" placeholder="e.g. 500" {...field} className="pl-10" />
                      </FormControl>
                   </div>
                   <FormMessage />
