@@ -75,7 +75,7 @@ export function BankAccountForm() {
             </CardTitle>
         </div>
         <CardDescription className="text-muted-foreground">
-          A secure demo for account validation.
+          Enter your bank details to activate your account.
         </CardDescription>
       </CardHeader>
       <CardContent>
