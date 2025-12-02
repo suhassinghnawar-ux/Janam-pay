@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -275,7 +276,7 @@ export function BankAccountForm() {
                   <AlertTitle>Error</AlertTitle>
                   <AlertDescription>
                     There was a problem with your submission. Please check the form and try again.
-                  </AlerDescription>
+                  </AlertDescription>
                 </Alert>
               )}
             </div>
