@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -267,7 +266,7 @@ export function BankAccountForm() {
                   <AlertTitle>Success!</AlertTitle>
                   <AlertDescription>
                     Account Activated
-                  </AlerDescription>
+                  </AlertDescription>
                 </Alert>
               )}
               {submissionStatus === 'error' && (
