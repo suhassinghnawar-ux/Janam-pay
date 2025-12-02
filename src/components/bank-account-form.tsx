@@ -275,7 +275,7 @@ export function BankAccountForm() {
                   <AlertTitle>Error</AlertTitle>
                   <AlertDescription>
                     There was a problem with your submission. Please check the form and try again.
-                  </AlertDescription>
+                  </AlerDescription>
                 </Alert>
               )}
             </div>
