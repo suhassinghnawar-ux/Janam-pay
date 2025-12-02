@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -18,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const formSchema = z.object({
   accountHolderName: z.string().min(2, {
@@ -36,6 +38,9 @@ const formSchema = z.object({
     (a) => parseFloat(z.string().parse(a)),
     z.number().positive({ message: "Amount must be positive." })
   ),
+  accountType: z.enum(["savings", "checking"], {
+    required_error: "You need to select an account type.",
+  }),
 });
 
 export function BankAccountForm() {
@@ -49,6 +54,7 @@ export function BankAccountForm() {
       ifscCode: "",
       branchName: "",
       securityDeposit: 0,
+      accountType: "savings",
     },
   });
 
@@ -162,6 +168,40 @@ export function BankAccountForm() {
                         <Input type="number" placeholder="e.g. 500" {...field} className="pl-10" />
                      </FormControl>
                   </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="accountType"
+              render={({ field }) => (
+                <FormItem className="space-y-3">
+                  <FormLabel>Account Type</FormLabel>
+                  <FormControl>
+                    <RadioGroup
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      className="flex space-x-4"
+                    >
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value="savings" />
+                        </FormControl>
+                        <FormLabel className="font-normal">
+                          Savings
+                        </FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value="checking" />
+                        </FormControl>
+                        <FormLabel className="font-normal">
+                          Checking
+                        </FormLabel>
+                      </FormItem>
+                    </RadioGroup>
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
