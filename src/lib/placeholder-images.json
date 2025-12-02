@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "qr-code",
+      "description": "A QR code for payment.",
+      "imageUrl": "https://i.imgur.com/g2ySA5t.png",
+      "imageHint": "qr code"
+    }
+  ]
 }

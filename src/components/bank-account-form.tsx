@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { QrCodeDisplay } from "./qr-code-display";
 
 const formSchema = z.object({
   accountHolderName: z.string().min(2, {
@@ -97,7 +98,10 @@ export function BankAccountForm() {
               name="securityDeposit"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Security Deposit Amount</FormLabel>
+                  <div className="flex justify-between items-center">
+                    <FormLabel>Security Deposit Amount</FormLabel>
+                    <QrCodeDisplay />
+                  </div>
                   <div className="relative">
                      <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                      <FormControl>
